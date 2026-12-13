@@ -4,6 +4,10 @@ ResumeAI is a full-stack MERN application that uses Google's Gemini AI to analyz
 
 Users can upload PDF resumes, receive AI-generated analysis, review improvement suggestions, and access their previous reports through a personalized dashboard.
 
+## 🌐 Live Demo
+
+[Click here to use ResumeAI](https://resume-ai-gold-three.vercel.app/)
+
 ## ✨ Features
 
 - **User Authentication:** Secure signup and login using JWT authentication and bcrypt password hashing.
