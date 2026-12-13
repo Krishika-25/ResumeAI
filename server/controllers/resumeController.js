@@ -14,6 +14,9 @@ const uploadResume = async (req, res) => {
                 message: "Please upload a PDF resume.",
             });
         }
+        console.log("UPLOADED FILE:", req.file);
+        console.log("FILE PATH:", req.file.path);
+        console.log("FILE EXISTS:", fs.existsSync(req.file.path));
 
         const { jobRole } = req.body;
 
@@ -24,8 +27,14 @@ const uploadResume = async (req, res) => {
             });
         }
 
+        const filePath = req.file.path;
+
+        if (!fs.existsSync(filePath)) {
+            throw new Error(`Uploaded file not found: ${filePath}`);
+        }
+
         parser = new PDFParse({
-            data: fs.readFileSync(req.file.path),
+            data: fs.readFileSync(filePath),
         });
 
         const result = await parser.getText();
